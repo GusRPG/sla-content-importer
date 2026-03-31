@@ -1,0 +1,467 @@
+/* ==========================================
+   SLA Industries — Threat Importer Module
+   Styled to match sla-industries system CSS
+   ========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap");
+
+/* ── Variables (mirrors system :root) ── */
+#sla-importer-dialog {
+  --sla-bg-dark:      #1a1a25;
+  --sla-bg-panel:     #2a2a35;
+  --sla-border:       #444455;
+  --sla-text-light:   #e0e0e0;
+  --sla-accent:       #D05E1A;
+  --sla-accent-faint: #D05E1A40;
+  --sla-font-mono:    "Josefin Sans", sans-serif;
+  --sla-font-header:  "Josefin Sans", sans-serif;
+  --sla-radius:       4px;
+}
+
+/* ── Window chrome ── */
+#sla-importer-dialog .window-content {
+  background: var(--sla-bg-dark);
+  color: var(--sla-text-light);
+  font-family: var(--sla-font-mono);
+  font-size: 13px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--sla-border);
+}
+
+#sla-importer-dialog .window-header {
+  background: #111;
+  border-bottom: 2px solid var(--sla-accent);
+}
+
+#sla-importer-dialog .window-title {
+  color: var(--sla-text-light);
+  font-family: var(--sla-font-header);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+}
+
+/* ── Body wrapper ── */
+.sla-importer-body {
+  background: var(--sla-bg-dark);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Header bar ── */
+.sla-importer-header {
+  background: var(--sla-bg-panel);
+  border: 1px solid var(--sla-border);
+  border-left: 3px solid var(--sla-accent);
+  border-radius: var(--sla-radius);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sla-importer-title {
+  font-family: var(--sla-font-header);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--sla-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.sla-importer-title em {
+  color: var(--sla-accent);
+  font-style: normal;
+}
+
+.sla-importer-meta {
+  font-size: 10px;
+  color: #888;
+  font-family: var(--sla-font-mono);
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  text-align: right;
+}
+
+/* ── Format hint ── */
+.sla-format-hint {
+  background: #000;
+  border: 1px solid var(--sla-border);
+  border-left: 3px solid var(--sla-accent);
+  border-radius: var(--sla-radius);
+  padding: 7px 10px;
+  font-family: var(--sla-font-mono);
+  font-size: 11px;
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.sla-format-hint strong {
+  color: var(--sla-accent);
+  font-weight: 700;
+}
+
+/* ── Controls row ── */
+.sla-controls {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.sla-controls-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sla-controls-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 175px;
+  flex-shrink: 0;
+}
+
+.sla-label {
+  font-family: var(--sla-font-header);
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #aab;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--sla-border);
+  padding-bottom: 2px;
+  margin-bottom: 2px;
+}
+
+/* Textarea matches .sla-sheet input style */
+.sla-textarea {
+  width: 100%;
+  height: 140px;
+  background: #000;
+  border: 1px solid var(--sla-border);
+  border-radius: var(--sla-radius);
+  color: var(--sla-text-light);
+  font-family: var(--sla-font-mono);
+  font-size: 11px;
+  padding: 7px 9px;
+  resize: vertical;
+  outline: none;
+  line-height: 1.75;
+  transition: box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.sla-textarea:focus {
+  box-shadow: 0 0 5px var(--sla-accent);
+}
+
+.sla-textarea::placeholder {
+  color: #333;
+  font-size: 10px;
+}
+
+/* ── Upload zone ── */
+.sla-upload-zone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #000;
+  border: 1px solid var(--sla-border);
+  border-radius: var(--sla-radius);
+  padding: 5px 8px;
+  cursor: pointer;
+  position: relative;
+  height: 30px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sla-upload-zone:hover {
+  border-color: var(--sla-accent);
+  box-shadow: 0 0 5px var(--sla-accent-faint);
+}
+
+.sla-upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.sla-upload-label {
+  font-family: var(--sla-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.sla-upload-zone.loaded .sla-upload-label {
+  color: #39ff14;
+}
+
+/* ── Folder row ── */
+.sla-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sla-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #aab;
+  letter-spacing: 0.06em;
+}
+
+.sla-folder-row input[type="checkbox"] {
+  accent-color: var(--sla-accent);
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.sla-folder-row input[type="text"] {
+  flex: 1;
+  background: #000;
+  border: 1px solid var(--sla-border);
+  border-radius: var(--sla-radius);
+  color: var(--sla-text-light);
+  font-family: var(--sla-font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  height: 22px;
+  outline: none;
+}
+
+.sla-folder-row input[type="text"]:focus {
+  box-shadow: 0 0 5px var(--sla-accent);
+}
+
+/* ── Buttons — match .sla-dialog-window .dialog-button ── */
+.sla-btn {
+  font-family: var(--sla-font-header);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: var(--sla-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 28px;
+  white-space: nowrap;
+  border: 1px solid var(--sla-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sla-btn-parse {
+  background: var(--sla-bg-panel);
+  color: var(--sla-accent);
+}
+
+.sla-btn-parse:hover {
+  background: var(--sla-accent);
+  color: #000;
+  box-shadow: 0 0 10px var(--sla-accent);
+}
+
+.sla-btn-import {
+  background: var(--sla-bg-panel);
+  color: var(--sla-accent);
+}
+
+.sla-btn-import:hover:not(:disabled) {
+  background: var(--sla-accent);
+  color: #000;
+  box-shadow: 0 0 10px var(--sla-accent);
+}
+
+.sla-btn-import:disabled {
+  background: #111;
+  border-color: var(--sla-border);
+  color: #444;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.sla-btn-clear {
+  background: transparent;
+  border-color: var(--sla-border);
+  color: #888;
+}
+
+.sla-btn-clear:hover {
+  border-color: #ff4444;
+  color: #ff4444;
+  background: rgba(255,68,68,.08);
+}
+
+/* ── Parse status ── */
+.sla-parse-status {
+  font-family: var(--sla-font-mono);
+  font-size: 10px;
+  min-height: 14px;
+  color: #888;
+  text-align: center;
+}
+
+.sla-parse-status.ok  { color: #39ff14; }
+.sla-parse-status.err { color: #ff4444; }
+
+/* ── Preview table — matches .items-list / .threat-table ── */
+.sla-table-wrap {
+  background: #000;
+  border: 1px solid var(--sla-border);
+  border-radius: var(--sla-radius);
+  overflow: auto;
+  max-height: 300px;
+}
+
+.sla-empty-state {
+  padding: 32px 20px;
+  text-align: center;
+  font-family: var(--sla-font-header);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #333;
+}
+
+.sla-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-family: var(--sla-font-mono);
+}
+
+.sla-table-wrap thead tr {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--sla-bg-panel);
+  border-bottom: 2px solid var(--sla-accent);
+}
+
+.sla-table-wrap th {
+  font-family: var(--sla-font-header);
+  font-weight: 700;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sla-accent);
+  padding: 6px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sla-table-wrap tbody tr {
+  border-bottom: 1px solid #1e1e28;
+  transition: background 0.12s;
+}
+
+.sla-table-wrap tbody tr:hover {
+  background: var(--sla-bg-panel);
+}
+
+.sla-table-wrap tbody tr:last-child { border-bottom: none; }
+
+.sla-table-wrap td {
+  padding: 5px 8px;
+  color: var(--sla-text-light);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.sla-table-wrap td.td-name {
+  font-family: var(--sla-font-header);
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.sla-table-wrap td.td-stats {
+  font-size: 10px;
+  color: var(--sla-accent);
+  white-space: nowrap;
+}
+
+.sla-table-wrap td.td-skills {
+  font-size: 10px;
+  color: #b8d4ff;
+  max-width: 160px;
+  line-height: 1.6;
+}
+
+.sla-table-wrap td.td-equip {
+  font-size: 10px;
+  color: #aaa;
+  max-width: 160px;
+  line-height: 1.6;
+}
+
+.sla-table-wrap td.td-notes {
+  font-size: 10px;
+  color: #666;
+  max-width: 140px;
+}
+
+/* ── Status bar ── */
+.sla-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--sla-border);
+  font-family: var(--sla-font-mono);
+  font-size: 10px;
+  color: #666;
+}
+
+.sla-sdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #333;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  border: 1px solid #444;
+}
+
+.sla-sdot.ok   { background: #39ff14; border-color: #39ff14; box-shadow: 0 0 6px #39ff14; }
+.sla-sdot.warn { background: #ff4444; border-color: #ff4444; box-shadow: 0 0 6px #ff4444; }
+
+/* ── Footer button in Actor Directory ── */
+#actors .directory-footer button:has(i#sla-importer-btn) {
+  background: var(--sla-bg-panel, #2a2a35);
+  border: 1px solid #D05E1A;
+  color: #D05E1A;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+#actors .directory-footer button:has(i#sla-importer-btn):hover {
+  background: #D05E1A;
+  color: #000;
+  box-shadow: 0 0 10px #D05E1A;
+}

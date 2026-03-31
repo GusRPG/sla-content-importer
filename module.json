@@ -1,0 +1,35 @@
+{
+  "id": "sla-content-importer",
+  "title": "SLA Industries Content importer",
+  "description": "Parser for SLA Industries",
+  "version": "1.0.5",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "GusRPG"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "sla-industries",
+        "type": "system"
+      }
+    ]
+  }
+  ,
+    "esmodules": [
+      "scripts/sla-importer.js"
+    ],
+    "languages": [],
+    "styles": [
+      "styles/sla-importer.css"
+    ],
+    "flags": {},
+    "url": "",
+    "bugs": "",
+    "readme": ""
+}
