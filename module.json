@@ -2,10 +2,10 @@
   "id": "sla-content-importer",
   "title": "SLA Industries Content importer",
   "description": "Parser for SLA Industries",
-  "version": "1.0.6",
+  "version": "1.0.8",
   "compatibility": {
     "minimum": "13",
-    "verified": "13"
+    "verified": "14"
   },
   "authors": [
     {
